@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      width: 400px;
+      padding: 16px;
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 13px;
+      background: #fff;
+      color: #202124;
+    }
+    h3 {
+      margin: 0 0 12px 0;
+      font-size: 16px;
+      color: #1a73e8;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .subtitle {
+      font-size: 12px;
+      color: #5f6368;
+      margin-bottom: 10px;
+    }
+    .video-card {
+      background: #f8f9fa;
+      border: 1px solid #e8eaed;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .video-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .video-title {
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .video-meta {
+      font-size: 11px;
+      color: #5f6368;
+    }
+    .track-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 10px;
+      margin-bottom: 6px;
+      background: #fff;
+      border-radius: 6px;
+      border: 1px solid #dadce0;
+    }
+    .track-info {
+      flex: 1;
+      min-width: 0;
+      margin-right: 10px;
+    }
+    .track-type {
+      font-weight: 500;
+      font-size: 12px;
+      margin-bottom: 2px;
+    }
+    .track-detail {
+      font-size: 11px;
+      color: #5f6368;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    button {
+      padding: 6px 12px;
+      background: #1a73e8;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 500;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+    button:hover { background: #1557b0; }
+    button:disabled {
+      background: #dadce0;
+      color: #5f6368;
+      cursor: not-allowed;
+    }
+    button.success { background: #34a853; }
+    button.error { background: #ea4335; }
+    .actions {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .actions button {
+      flex: 1;
+    }
+    .badge {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 10px;
+      font-size: 10px;
+      font-weight: 600;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+    .badge-video { background: #e8f0fe; color: #1a73e8; }
+    .badge-audio { background: #e6f4ea; color: #34a853; }
+    .badge-other { background: #fce8e6; color: #ea4335; }
+    .empty, .loading {
+      text-align: center;
+      padding: 30px 20px;
+      color: #5f6368;
+      font-size: 13px;
+    }
+    .loading::after {
+      content: "";
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border: 2px solid #e8eaed;
+      border-top-color: #1a73e8;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .error-box {
+      color: #ea4335;
+      font-size: 12px;
+      text-align: center;
+      padding: 20px;
+    }
+    .tip {
+      font-size: 11px;
+      color: #999;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #eee;
+      line-height: 1.5;
+    }
+    .warn {
+      font-size: 11px;
+      color: #e37400;
+      background: #fef7e0;
+      padding: 8px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+    .direct-download {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed #dadce0;
+    }
+    .small-btn {
+      padding: 4px 10px;
+      font-size: 11px;
+    }
+  </style>
+</head>
+<body>
+  <h3>🎬 Blob / MSE 视频下载器</h3>
+  <div id="content">
+    <div class="loading">正在扫描页面视频</div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
